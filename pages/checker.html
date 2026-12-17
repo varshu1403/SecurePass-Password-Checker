@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Checker | SecurePass</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="../index.html" class="logo">🔐 Secure<span>Pass</span></a>
+
+    <div class="nav-links" id="navLinks">
+        <a href="../index.html">Home</a>
+        <a href="checker.html">Password Checker</a>
+        <a href="generator.html">Generator</a>
+        <a href="history.html">History</a>
+        <a href="faq.html">FAQ</a>
+    </div>
+
+    <div class="nav-actions">
+        <button class="theme-btn" id="themeBtn">🌙</button>
+        <button class="menu-btn" id="menuBtn">☰</button>
+    </div>
+</nav>
+
+<header class="page-header">
+    <div class="container">
+        <span class="eyebrow">PASSWORD SECURITY ANALYSIS</span>
+        <h1>Password Strength Checker</h1>
+        <p>Check your password and discover how to improve it.</p>
+    </div>
+</header>
+
+<main class="container workspace">
+
+    <section class="panel">
+        <h2>🔐 Analyze Your Password</h2>
+
+        <label class="input-label" for="password">
+            Enter your password
+        </label>
+
+        <div class="input-group">
+            <input
+                type="password"
+                id="password"
+                class="input-box"
+                placeholder="Enter a password to analyze"
+                autocomplete="off"
+            >
+
+            <button class="small-btn" id="togglePassword">
+                Show
+            </button>
+        </div>
+
+        <div class="strength-info">
+            <span>Strength</span>
+            <span id="strengthText">Not analyzed</span>
+        </div>
+
+        <div class="progress-track">
+            <div class="progress-fill" id="strengthBar"></div>
+        </div>
+
+        <p class="result-text">
+            Security score: <strong id="score">0/100</strong>
+        </p>
+
+        <h3 style="margin-top:25px">Security Requirements</h3>
+
+        <ul class="check-list">
+            <li id="lengthCheck" class="fail">✗ At least 12 characters</li>
+            <li id="upperCheck" class="fail">✗ Uppercase letter</li>
+            <li id="lowerCheck" class="fail">✗ Lowercase letter</li>
+            <li id="numberCheck" class="fail">✗ Number</li>
+            <li id="symbolCheck" class="fail">✗ Special character</li>
+            <li id="patternCheck" class="fail">✗ No common or predictable pattern</li>
+        </ul>
+
+        <h3 style="margin-top:25px">Improvement Suggestions</h3>
+        <div id="suggestions">
+            <div class="suggestion">
+                Enter a password to receive security suggestions.
+            </div>
+        </div>
+
+        <br>
+
+        <button class="btn btn-outline" id="clearPassword">
+            Clear
+        </button>
+
+        <button class="btn btn-primary" id="saveResult">
+            Save Analysis
+        </button>
+
+        <p class="notice">
+            Privacy: Your actual password is never stored in analysis history.
+            Avoid entering a password that you currently use for an important account.
+        </p>
+    </section>
+
+    <section class="panel">
+        <h2>⚖️ Compare Password Strength</h2>
+        <p class="result-text">
+            Compare the strength scores of two sample passwords.
+        </p>
+
+        <label class="input-label" for="compareOne">Password One</label>
+        <input type="password" id="compareOne"
+            class="input-box" placeholder="Enter first sample password">
+
+        <label class="input-label" for="compareTwo">Password Two</label>
+        <input type="password" id="compareTwo"
+            class="input-box" placeholder="Enter second sample password">
+
+        <br><br>
+
+        <button class="btn btn-primary" id="compareBtn">
+            Compare Passwords
+        </button>
+
+        <div id="comparisonResult" class="suggestion" style="margin-top:18px">
+            Comparison results will appear here.
+        </div>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <strong>SecurePass</strong> – Password Security Analyzer
+    <br><br>
+    © <span class="year"></span> SecurePass
+</footer>
+
+<script src="../js/main.js"></script>
+<script src="../js/checker.js"></script>
+
+</body>
+</html>

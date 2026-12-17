@@ -1,0 +1,737 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* ==============================
+   1. GLOBAL VARIABLES
+============================== */
+
+:root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --secondary: #eff6ff;
+    --background: #f8faff;
+    --surface: #ffffff;
+    --text: #172554;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --success: #16a34a;
+    --warning: #ea580c;
+    --danger: #dc2626;
+    --shadow: 0 8px 30px rgba(30, 64, 175, 0.07);
+}
+
+/* DARK MODE */
+
+body.dark {
+    --background: #0f172a;
+    --surface: #1e293b;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #334155;
+    --secondary: #263b60;
+    --shadow: 0 8px 30px rgba(0,0,0,.2);
+}
+
+/* ==============================
+   2. RESET & BASIC STYLING
+============================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+    transition: .25s;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button, input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* ==============================
+   3. NAVIGATION BAR
+============================== */
+
+.navbar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    color: var(--primary);
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.logo span {
+    color: var(--text);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+}
+
+.nav-links a {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--muted);
+    transition: .2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--primary);
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.theme-btn,
+.menu-btn {
+    background: var(--secondary);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 9px 12px;
+    border-radius: 9px;
+}
+
+.menu-btn {
+    display: none;
+}
+
+/* ==============================
+   4. MAIN CONTAINER
+============================== */
+
+.container {
+    width: 86%;
+    max-width: 1250px;
+    margin: auto;
+}
+
+/* ==============================
+   5. HERO SECTION
+============================== */
+
+.hero {
+    padding: 95px 0;
+    text-align: center;
+    background: linear-gradient(
+        135deg,
+        #eff6ff,
+        #ffffff,
+        #dbeafe
+    );
+}
+
+body.dark .hero {
+    background: linear-gradient(
+        135deg,
+        #172554,
+        #0f172a
+    );
+}
+
+.hero h1 {
+    font-size: clamp(35px, 5vw, 58px);
+    line-height: 1.15;
+    margin: 20px auto;
+    max-width: 850px;
+}
+
+.hero h1 span {
+    color: var(--primary);
+}
+
+.hero p {
+    color: var(--muted);
+    max-width: 650px;
+    margin: 15px auto 28px;
+}
+
+.eyebrow {
+    display: inline-block;
+    background: #dbeafe;
+    color: #1d4ed8;
+    padding: 7px 15px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* ==============================
+   6. BUTTONS
+============================== */
+
+.btn {
+    display: inline-block;
+    border: none;
+    border-radius: 9px;
+    padding: 13px 23px;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    border: 1px solid var(--primary);
+    color: var(--primary);
+    background: transparent;
+}
+
+.btn-outline:hover {
+    background: var(--secondary);
+}
+
+.btn-danger {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.button-group {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* ==============================
+   7. SECTIONS
+============================== */
+
+.section {
+    padding: 70px 0;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-heading h2 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.section-heading p {
+    color: var(--muted);
+}
+
+/* ==============================
+   8. FEATURE CARDS
+   FOUR CARDS IN ONE ROW
+============================== */
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+    align-items: stretch;
+}
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 26px;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    transition: .25s;
+    min-width: 0;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(37, 99, 235, .12);
+}
+
+.feature-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    background: var(--secondary);
+    color: var(--primary);
+    border-radius: 12px;
+    font-size: 23px;
+    margin-bottom: 18px;
+}
+
+.card h3 {
+    margin-bottom: 9px;
+    font-size: 18px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* ==============================
+   9. PAGE HEADINGS
+============================== */
+
+.page-header {
+    padding: 55px 0 35px;
+    text-align: center;
+}
+
+.page-header h1 {
+    font-size: 37px;
+    margin-bottom: 10px;
+}
+
+.page-header p {
+    color: var(--muted);
+}
+
+/* ==============================
+   10. WORKSPACE & PANELS
+============================== */
+
+.workspace {
+    max-width: 850px;
+    margin: 0 auto 70px;
+}
+
+.panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 22px;
+}
+
+.panel h2,
+.panel h3 {
+    margin-bottom: 15px;
+}
+
+/* ==============================
+   11. INPUT FIELDS
+============================== */
+
+.input-label {
+    display: block;
+    font-weight: 700;
+    margin: 18px 0 8px;
+    font-size: 14px;
+}
+
+.input-box {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    outline: none;
+    color: var(--text);
+    background: var(--background);
+}
+
+.input-box:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px #2563eb20;
+}
+
+.input-group {
+    display: flex;
+    gap: 8px;
+}
+
+.input-group input {
+    flex: 1;
+    min-width: 0;
+}
+
+.small-btn {
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    background: var(--secondary);
+    color: var(--primary);
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+/* ==============================
+   12. PASSWORD STRENGTH METER
+============================== */
+
+.strength-info {
+    display: flex;
+    justify-content: space-between;
+    margin: 20px 0 8px;
+    font-weight: 700;
+}
+
+.progress-track {
+    height: 10px;
+    background: var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0;
+    border-radius: 20px;
+    background: var(--danger);
+    transition: .3s;
+}
+
+.result-text {
+    color: var(--muted);
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+/* ==============================
+   13. CHECKLIST
+============================== */
+
+.check-list {
+    list-style: none;
+    margin-top: 15px;
+}
+
+.check-list li {
+    padding: 9px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+}
+
+.pass {
+    color: var(--success);
+}
+
+.fail {
+    color: var(--danger);
+}
+
+/* ==============================
+   14. SUGGESTIONS
+============================== */
+
+.suggestion {
+    padding: 13px;
+    background: var(--secondary);
+    border-radius: 9px;
+    margin-top: 9px;
+    color: var(--text);
+    font-size: 14px;
+}
+
+/* ==============================
+   15. GENERATOR OPTIONS
+============================== */
+
+.option-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin: 15px 0;
+}
+
+.option {
+    padding: 12px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+}
+
+.option label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 14px;
+}
+
+.option input {
+    accent-color: var(--primary);
+}
+
+.range-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+input[type="range"] {
+    width: 100%;
+    accent-color: var(--primary);
+    margin: 15px 0;
+}
+
+.output-box {
+    padding: 15px;
+    border-radius: 9px;
+    background: var(--secondary);
+    border: 1px solid var(--border);
+    overflow-wrap: anywhere;
+    font-weight: 700;
+    min-height: 55px;
+    margin: 15px 0;
+}
+
+/* ==============================
+   16. HISTORY TABLE
+============================== */
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 550px;
+}
+
+th,
+td {
+    text-align: left;
+    padding: 14px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+}
+
+th {
+    color: var(--muted);
+}
+
+.pill {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.pill-strong {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.pill-medium {
+    background: #ffedd5;
+    color: #c2410c;
+}
+
+.pill-weak {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+/* ==============================
+   17. FAQ
+============================== */
+
+.faq-item {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 12px;
+    background: var(--surface);
+}
+
+.faq-question {
+    width: 100%;
+    text-align: left;
+    padding: 18px;
+    border: none;
+    background: transparent;
+    color: var(--text);
+    font-weight: 700;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.faq-answer {
+    display: none;
+    padding: 0 18px 18px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.faq-item.open .faq-answer {
+    display: block;
+}
+
+/* ==============================
+   18. EMPTY STATE
+============================== */
+
+.empty-state {
+    text-align: center;
+    padding: 35px;
+    color: var(--muted);
+}
+
+/* ==============================
+   19. NOTICE
+============================== */
+
+.notice {
+    background: var(--secondary);
+    border-left: 4px solid var(--primary);
+    padding: 14px;
+    margin-top: 18px;
+    font-size: 13px;
+    border-radius: 5px;
+    color: var(--muted);
+}
+
+/* ==============================
+   20. FOOTER
+============================== */
+
+.footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    text-align: center;
+    padding: 28px 10px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.footer strong {
+    color: var(--primary);
+}
+
+/* ==============================
+   21. TABLET RESPONSIVENESS
+============================== */
+
+@media(max-width: 1000px) {
+
+    .container {
+        width: 92%;
+    }
+
+    .card-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .navbar {
+        padding: 15px 5%;
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+}
+
+/* ==============================
+   22. MOBILE RESPONSIVENESS
+============================== */
+
+@media(max-width: 850px) {
+
+    .menu-btn {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: var(--surface);
+        padding: 20px;
+        flex-direction: column;
+        align-items: flex-start;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+}
+
+@media(max-width: 600px) {
+
+    .container {
+        width: 92%;
+    }
+
+    .hero {
+        padding: 65px 0;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .card-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .panel {
+        padding: 20px;
+    }
+
+    .option-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .page-header h1 {
+        font-size: 29px;
+    }
+
+    .section {
+        padding: 45px 0;
+    }
+
+    .navbar {
+        padding: 13px 4%;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .button-group .btn {
+        width: 100%;
+        text-align: center;
+    }
+}

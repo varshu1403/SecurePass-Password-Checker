@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Generator | SecurePass</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="../index.html" class="logo">🔐 Secure<span>Pass</span></a>
+
+    <div class="nav-links" id="navLinks">
+        <a href="../index.html">Home</a>
+        <a href="checker.html">Password Checker</a>
+        <a href="generator.html">Generator</a>
+        <a href="history.html">History</a>
+        <a href="faq.html">FAQ</a>
+    </div>
+
+    <div class="nav-actions">
+        <button class="theme-btn" id="themeBtn">🌙</button>
+        <button class="menu-btn" id="menuBtn">☰</button>
+    </div>
+</nav>
+
+<header class="page-header">
+    <div class="container">
+        <span class="eyebrow">CREATE STRONG PASSWORDS</span>
+        <h1>Password Generator</h1>
+        <p>Generate random passwords with customizable options.</p>
+    </div>
+</header>
+
+<main class="container workspace">
+
+    <section class="panel">
+        <h2>🔑 Customize Your Password</h2>
+
+        <div class="range-row">
+            <label class="input-label">Password Length</label>
+            <strong id="lengthValue">16</strong>
+        </div>
+
+        <input type="range" id="length" min="8" max="64" value="16">
+
+        <div class="option-grid">
+
+            <div class="option">
+                <label>
+                    <input type="checkbox" id="uppercase" checked>
+                    Uppercase Letters (A-Z)
+                </label>
+            </div>
+
+            <div class="option">
+                <label>
+                    <input type="checkbox" id="lowercase" checked>
+                    Lowercase Letters (a-z)
+                </label>
+            </div>
+
+            <div class="option">
+                <label>
+                    <input type="checkbox" id="numbers" checked>
+                    Numbers (0-9)
+                </label>
+            </div>
+
+            <div class="option">
+                <label>
+                    <input type="checkbox" id="symbols" checked>
+                    Special Characters (!@#)
+                </label>
+            </div>
+        </div>
+
+        <button class="btn btn-primary" id="generateBtn">
+            Generate Password
+        </button>
+
+        <label class="input-label">Your Generated Password</label>
+
+        <div class="input-group">
+            <div class="output-box" id="generatedPassword" style="flex:1">
+                Your password will appear here
+            </div>
+
+            <button class="small-btn" id="copyBtn">Copy</button>
+        </div>
+
+        <div class="strength-info">
+            <span>Password Strength</span>
+            <span id="generatedStrength">Not generated</span>
+        </div>
+
+        <div class="progress-track">
+            <div class="progress-fill" id="generatorBar"></div>
+        </div>
+
+        <p id="copyMessage" class="result-text"></p>
+
+        <div class="notice">
+            Generated passwords are created locally using your browser's
+            cryptographic random number generator. They are not saved in history.
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+    <strong>SecurePass</strong> – Password Generator
+    <br><br>
+    © <span class="year"></span> SecurePass
+</footer>
+
+<script src="../js/main.js"></script>
+<script src="../js/generator.js"></script>
+
+</body>
+</html>

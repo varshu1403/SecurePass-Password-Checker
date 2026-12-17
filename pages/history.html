@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security History | SecurePass</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="../index.html" class="logo">🔐 Secure<span>Pass</span></a>
+
+    <div class="nav-links" id="navLinks">
+        <a href="../index.html">Home</a>
+        <a href="checker.html">Password Checker</a>
+        <a href="generator.html">Generator</a>
+        <a href="history.html">History</a>
+        <a href="faq.html">FAQ</a>
+    </div>
+
+    <div class="nav-actions">
+        <button class="theme-btn" id="themeBtn">🌙</button>
+        <button class="menu-btn" id="menuBtn">☰</button>
+    </div>
+</nav>
+
+<header class="page-header">
+    <div class="container">
+        <span class="eyebrow">YOUR ANALYSIS RECORDS</span>
+        <h1>Security History</h1>
+        <p>Review your previous password analysis results.</p>
+    </div>
+</header>
+
+<main class="container workspace">
+
+    <div class="card-grid">
+
+        <div class="card">
+            <div class="feature-icon">📊</div>
+            <h3>Total Analyses</h3>
+            <h2 id="totalCount">0</h2>
+        </div>
+
+        <div class="card">
+            <div class="feature-icon">🟢</div>
+            <h3>Strong Results</h3>
+            <h2 id="strongCount">0</h2>
+        </div>
+
+        <div class="card">
+            <div class="feature-icon">📈</div>
+            <h3>Average Score</h3>
+            <h2 id="averageScore">0/100</h2>
+        </div>
+
+    </div>
+
+    <section class="panel" style="margin-top:25px">
+
+        <div class="range-row">
+            <h2>Analysis Records</h2>
+
+            <button class="btn btn-danger" id="clearHistory">
+                Clear History
+            </button>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Sr. No.</th>
+                        <th>Date & Time</th>
+                        <th>Strength</th>
+                        <th>Score</th>
+                    </tr>
+                </thead>
+
+                <tbody id="historyTable">
+                    <tr>
+                        <td colspan="4" class="empty-state">
+                            No history available.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="notice">
+            For your privacy, SecurePass stores only analysis summaries,
+            not the passwords themselves.
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+    <strong>SecurePass</strong> – Security History
+    <br><br>
+    © <span class="year"></span> SecurePass
+</footer>
+
+<script src="../js/main.js"></script>
+<script src="../js/history.js"></script>
+
+</body>
+</html>
